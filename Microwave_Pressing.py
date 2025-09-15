@@ -34,7 +34,7 @@ def generate_possible_button_presses(target_time):
     return candidate_methods
 
 # Evaluate candidates for this t
-def evalute_candidate_methods(target_time, candidate_methods, best_times, best_methods):
+def evalute_candidate_methods(target_time, candidate_methods, best_times, best_methods, best_cost):
     for cost, method in candidate_methods:
         if cost < best_cost:
             best_cost = cost
@@ -45,6 +45,7 @@ def evalute_candidate_methods(target_time, candidate_methods, best_times, best_m
                 best_times.append(target_time)
             if method not in best_methods:
                 best_methods.append(method)
+    return best_times, best_methods, best_cost
 
 def min_button_presses(minutes, seconds, tolerance=0.1):
     target = minutes * 60 + seconds
@@ -57,7 +58,7 @@ def min_button_presses(minutes, seconds, tolerance=0.1):
 
     for target_time in range(lower, upper + 1):
         candidate_methods = generate_possible_button_presses(target_time)
-        best_times, best_methods = evalute_candidate_methods(target_time, candidate_methods, best_times, best_methods)
+        best_times, best_methods, best_cost = evalute_candidate_methods(target_time, candidate_methods, best_times, best_methods, best_cost)
         
     return {
         "requested": minutes * 60 + seconds,
